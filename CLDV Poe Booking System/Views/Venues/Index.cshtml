@@ -1,0 +1,112 @@
+@model IEnumerable<CLDV_Poe_Booking_System.Models.MasterModels.Venues>
+
+<!--
+    View: Venues/Index
+    Purpose: Displays all venue records in a table format.
+    Allows the user to create, edit and delete venues.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11">
+
+            <div class="card border-dark shadow">
+
+                <!-- Card header -->
+                <div class="card-header bg-dark border-dark d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0 text-white">Venues</h3>
+
+                    <a asp-controller="Venues"
+                       asp-action="Create"
+                       class="btn btn-outline-light">
+                        Add Venue
+                    </a>
+                </div>
+
+                <!-- Card body -->
+                <div class="card-body">
+
+                    <!-- Responsive table wrapper -->
+                    <div class="table-responsive">
+
+                        <table class="table table-light border-dark align-middle rounded">
+
+                            <!-- Table header -->
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Venue Name</th>
+                                    <th>Address</th>
+                                    <th>Email</th>
+                                    <th>Venue Image</th>
+                                    <th>Update</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+
+                            <!-- Table body -->
+                            <tbody>
+
+                            @foreach (var venue in Model)
+                            {
+                                <tr>
+                                    <td>@venue.VenueName</td>
+                                    <td>@venue.VenueAddress</td>
+                                    <td>@venue.VenueContactEmail</td>
+
+                                    <!-- Venue image -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(venue.VenueImageUrl))
+                                        {
+                                            <img src="@venue.VenueImageUrl"
+                                                 alt="@venue.VenueName"
+                                                 class="rounded"
+                                                 style="height:80px; width:120px; object-fit:cover;" />
+                                        }
+                                        else
+                                        {
+                                            <span>No image</span>
+                                        }
+                                    </td>
+
+                                    <!-- Update button -->
+                                    <td>
+                                        <a asp-controller="Venues"
+                                           asp-action="Edit"
+                                           asp-route-id="@venue.VenueId"
+                                           class="btn btn-warning btn-sm">
+                                            Update
+                                        </a>
+                                    </td>
+
+                                    <!-- Delete button -->
+                                    <td>
+                                        <form asp-controller="Venues"
+                                              asp-action="Delete"
+                                              asp-route-id="@venue.VenueId"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

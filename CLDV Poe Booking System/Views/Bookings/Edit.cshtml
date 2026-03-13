@@ -1,0 +1,161 @@
+@model CLDV_Poe_Booking_System.Models.ViewModels.BookingsViewModel
+
+<!--
+    View: Bookings/Edit
+    Purpose: Displays the form used to edit an existing booking record.
+    This view uses the BookingsViewModel to populate the current booking data
+    and the dropdown lists for events, customers and booking statuses.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card bg-dark text-white shadow">
+
+                <!-- Card header -->
+                <div class="card-header">
+                    <h3 class="mb-0">Edit Booking</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <!--
+                        Edit form.
+                        Sends the updated booking data to the Edit POST action
+                        in the BookingsController.
+                    -->
+                    <form asp-controller="Bookings" asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <!-- Hidden field used to preserve the booking identifier -->
+                        <input asp-for="Booking.BookingsId" type="hidden" />
+
+                        <!-- Displays validation errors for the full form -->
+                        <div asp-validation-summary="All" class="text-danger mb-2"></div>
+
+                        <div class="row g-3">
+
+                            <!-- Event dropdown -->
+                            <div class="col-md-6">
+                                <label asp-for="Booking.EventId" class="form-label">Event</label>
+
+                                <select asp-for="Booking.EventId" class="form-control">
+                                    <option value="">Select Event</option>
+
+                                    @foreach (var eventItem in Model.EventsList)
+                                    {
+                                        <option value="@eventItem.EventId">
+                                            @eventItem.EventName
+                                        </option>
+                                    }
+                                </select>
+
+                                <span asp-validation-for="Booking.EventId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Customer dropdown -->
+                            <div class="col-md-6">
+                                <label asp-for="Booking.CustomerId" class="form-label">Customer</label>
+
+                                <select asp-for="Booking.CustomerId" class="form-control">
+                                    <option value="">Select Customer</option>
+
+                                    @foreach (var customer in Model.CustomersList)
+                                    {
+                                        <option value="@customer.CustomerId">
+                                            @customer.CustomerName
+                                        </option>
+                                    }
+                                </select>
+
+                                <span asp-validation-for="Booking.CustomerId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Booking status dropdown -->
+                            <div class="col-md-6">
+                                <label asp-for="Booking.StatusId" class="form-label">Status</label>
+
+                                <select asp-for="Booking.StatusId" class="form-control">
+                                    <option value="">Select Status</option>
+
+                                    @foreach (var status in Model.StatusList)
+                                    {
+                                        <option value="@status.StatusId">
+                                            @status.Status
+                                        </option>
+                                    }
+                                </select>
+
+                                <span asp-validation-for="Booking.StatusId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Number of tickets input -->
+                            <div class="col-md-6">
+                                <label asp-for="Booking.NumberOfTickets" class="form-label">Number of Tickets</label>
+
+                                <input asp-for="Booking.NumberOfTickets"
+                                       type="number"
+                                       min="1"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Booking.NumberOfTickets" class="text-danger"></span>
+                            </div>
+
+                            <!-- Booking date input -->
+                            <div class="col-md-6">
+                                <label asp-for="Booking.BookingDate" class="form-label">Booking Date</label>
+
+                                <input asp-for="Booking.BookingDate"
+                                       type="date"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Booking.BookingDate" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- Form action buttons -->
+                        <div class="mt-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                            <!-- Left side: cancel button -->
+                            <div>
+                                <a asp-controller="Bookings"
+                                   asp-action="Index"
+                                   class="btn btn-outline-light">
+                                    Cancel
+                                </a>
+                            </div>
+
+                            <!-- Centre: customer-related actions -->
+                            <div class="d-flex gap-2 flex-wrap justify-content-center">
+                                <a asp-controller="Customers"
+                                   asp-action="Create"
+                                   class="btn btn-outline-success">
+                                    + Add Customer
+                                </a>
+
+                                <a asp-controller="Customers"
+                                   asp-action="Edit"
+                                   asp-route-id="@Model.Booking.CustomerId"
+                                   class="btn btn-outline-info">
+                                    Edit Customer
+                                </a>
+                            </div>
+
+                            <!-- Right side: submit button -->
+                            <div>
+                                <button type="submit"
+                                        class="btn btn-warning px-4">
+                                    Update Booking
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

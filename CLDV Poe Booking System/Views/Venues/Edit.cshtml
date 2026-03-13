@@ -1,0 +1,148 @@
+@model CLDV_Poe_Booking_System.Models.MasterModels.Venues
+
+<!--
+    View: Venues/Edit
+    Purpose: Displays the form used to edit an existing venue.
+    This form sends the updated venue details to the Edit POST action
+    in the VenuesController.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card bg-dark text-white shadow">
+
+                <!-- Card header -->
+                <div class="card-header">
+                    <h3 class="mb-0">Update Venue</h3>
+                </div>
+
+                <!-- Card body -->
+                <div class="card-body">
+
+                    <!--
+                        Edit form.
+                        Uses POST to update an existing venue record.
+                    -->
+                    <form asp-controller="Venues"
+                          asp-action="Edit"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <!-- Hidden ID -->
+                        <input asp-for="VenueId" type="hidden" />
+
+                        <!-- Validation summary -->
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Venue name -->
+                            <div class="col-md-6">
+                                <label asp-for="VenueName"
+                                       class="form-label">
+                                    Venue Name
+                                </label>
+
+                                <input asp-for="VenueName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="VenueName"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="col-md-6">
+                                <label asp-for="VenueAddress"
+                                       class="form-label">
+                                    Venue Address
+                                </label>
+
+                                <input asp-for="VenueAddress"
+                                       class="form-control" />
+
+                                <span asp-validation-for="VenueAddress"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label asp-for="VenueContactEmail"
+                                       class="form-label">
+                                    Contact Email
+                                </label>
+
+                                <input asp-for="VenueContactEmail"
+                                       class="form-control" />
+
+                                <span asp-validation-for="VenueContactEmail"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Image URL -->
+                            <div class="col-md-6">
+                                <label asp-for="VenueImageUrl"
+                                       class="form-label">
+                                    Image URL
+                                </label>
+
+                                <input asp-for="VenueImageUrl"
+                                       class="form-control" />
+
+                                <span asp-validation-for="VenueImageUrl"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Capacity -->
+                            <div class="col-md-6">
+                                <label asp-for="Capacity"
+                                       class="form-label">
+                                    Capacity
+                                </label>
+
+                                <input asp-for="Capacity"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Capacity"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="mt-4 d-flex justify-content-between">
+
+                            <!-- Cancel -->
+                            <a asp-controller="Venues"
+                               asp-action="Index"
+                               class="btn btn-outline-light">
+                                Cancel
+                            </a>
+
+                            <!-- Submit -->
+                            <button type="submit"
+                                    class="btn btn-warning">
+                                Update Venue
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

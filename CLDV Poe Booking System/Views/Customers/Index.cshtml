@@ -1,0 +1,97 @@
+@model IEnumerable<CLDV_Poe_Booking_System.Models.MasterModels.Customers>
+
+<!--
+    View: Customers/Index
+    Purpose: Displays all customer records in a table format.
+    Allows the user to create, edit and delete customers.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+
+            <div class="card border-dark shadow">
+
+                <!-- Card header -->
+                <div class="card-header bg-dark border-dark d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0 text-white">Customers</h3>
+
+                    <a asp-controller="Customers"
+                       asp-action="Create"
+                       class="btn btn-outline-light">
+                        Add Customer
+                    </a>
+                </div>
+
+                <!-- Card body -->
+                <div class="card-body">
+
+                    <!-- Responsive table wrapper -->
+                    <div class="table-responsive">
+
+                        <table class="table table-light border-dark align-middle rounded">
+
+                            <!-- Table header -->
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Update</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+
+                            <!-- Table body -->
+                            <tbody>
+
+                            @foreach (var customer in Model)
+                            {
+                                <tr>
+                                    <td>@customer.CustomerId</td>
+                                    <td>@customer.CustomerName</td>
+                                    <td>@customer.Email</td>
+                                    <td>@customer.Phone</td>
+
+                                    <!-- Update button -->
+                                    <td>
+                                        <a asp-controller="Customers"
+                                           asp-action="Edit"
+                                           asp-route-id="@customer.CustomerId"
+                                           class="btn btn-warning btn-sm">
+                                            Update
+                                        </a>
+                                    </td>
+
+                                    <!-- Delete button -->
+                                    <td>
+                                        <form asp-controller="Customers"
+                                              asp-action="Delete"
+                                              asp-route-id="@customer.CustomerId"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

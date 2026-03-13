@@ -1,0 +1,121 @@
+@model CLDV_Poe_Booking_System.Models.MasterModels.Customers
+
+<!--
+    View: Customers/Edit
+    Purpose: Displays the form used to edit an existing customer record.
+    This form sends the updated customer details to the Edit POST action
+    in the CustomersController.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card bg-dark text-white shadow">
+
+                <!-- Card header -->
+                <div class="card-header">
+                    <h3 class="mb-0">Edit Customer</h3>
+                </div>
+
+                <!-- Card body -->
+                <div class="card-body">
+
+                    <!--
+                        Edit form.
+                        Uses POST to submit the updated customer details.
+                    -->
+                    <form asp-controller="Customers"
+                          asp-action="Edit"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <!-- Hidden field used to keep the customer identifier -->
+                        <input asp-for="CustomerId" type="hidden" />
+
+                        <!-- Validation summary -->
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-2">
+                        </div>
+
+                        <!-- Row: customer name and phone -->
+                        <div class="row g-3">
+
+                            <!-- Customer name -->
+                            <div class="col-md-6">
+                                <label asp-for="CustomerName"
+                                       class="form-label">
+                                    Name &amp; Surname
+                                </label>
+
+                                <input asp-for="CustomerName"
+                                       class="form-control"
+                                       placeholder="Enter name and surname" />
+
+                                <span asp-validation-for="CustomerName"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Customer phone -->
+                            <div class="col-md-6">
+                                <label asp-for="Phone"
+                                       class="form-label">
+                                    Phone
+                                </label>
+
+                                <input asp-for="Phone"
+                                       class="form-control"
+                                       placeholder="Enter customer phone number" />
+
+                                <span asp-validation-for="Phone"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Customer email -->
+                        <div class="pt-3">
+                            <label asp-for="Email"
+                                   class="form-label">
+                                Email
+                            </label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Enter customer email" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="mt-4 d-flex justify-content-between">
+
+                            <!-- Cancel button -->
+                            <a asp-controller="Customers"
+                               asp-action="Index"
+                               class="btn btn-outline-light">
+                                Cancel
+                            </a>
+
+                            <!-- Submit button -->
+                            <button type="submit"
+                                    class="btn btn-warning">
+                                Update Customer
+                            </button>
+
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

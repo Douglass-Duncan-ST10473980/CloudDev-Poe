@@ -1,0 +1,21 @@
+﻿@using System.Diagnostics
+@model CLDV_Poe_Booking_System.Models.ViewModels.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">An error occurred while processing your request.</h2>
+
+@{
+    var requestId = Model?.RequestId ?? Activity.Current?.Id ?? Context.TraceIdentifier;
+    var showRequestId = !string.IsNullOrWhiteSpace(requestId);
+}
+
+@if (showRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@requestId</code>
+    </p>
+}

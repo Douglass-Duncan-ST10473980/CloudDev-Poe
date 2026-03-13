@@ -1,0 +1,129 @@
+@model CLDV_Poe_Booking_System.Models.ViewModels.EventsViewModel
+
+<!--
+    View: Events/Edit
+    Purpose: Displays the form used to edit an existing event.
+    This form sends the updated event details to the Edit POST action
+    in the EventsController.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card bg-dark text-white shadow">
+
+                <!-- Card header -->
+                <div class="card-header">
+                    <h3 class="mb-0">Edit Event</h3>
+                </div>
+
+                <!-- Card body -->
+                <div class="card-body">
+
+                    <!--
+                        Edit form.
+                        Uses POST to update an existing event.
+                    -->
+                    <form asp-controller="Events"
+                          asp-action="Edit"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <!-- Hidden ID -->
+                        <input asp-for="Events.EventId" type="hidden" />
+
+                        <!-- Validation summary -->
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-2">
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Event name -->
+                            <div class="col-md-6">
+                                <label asp-for="Events.EventName"
+                                       class="form-label">
+                                    Event Name
+                                </label>
+
+                                <input asp-for="Events.EventName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Events.EventName"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Venue -->
+                            <div class="col-md-6">
+                                <label asp-for="Events.VenueId"
+                                       class="form-label">
+                                    Venue
+                                </label>
+
+                                <select asp-for="Events.VenueId"
+                                        class="form-control">
+
+                                    <option value="">Select Venue</option>
+
+                                    @foreach (var venue in Model.VenuesList)
+                                    {
+                                        <option value="@venue.VenueId">
+                                            @venue.VenueName
+                                        </option>
+                                    }
+
+                                </select>
+
+                                <span asp-validation-for="Events.VenueId"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <!-- Event date -->
+                            <div class="col-md-6">
+                                <label asp-for="Events.EventDate"
+                                       class="form-label">
+                                    Event Date
+                                </label>
+
+                                <input asp-for="Events.EventDate"
+                                       type="date"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Events.EventDate"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="mt-4 d-flex justify-content-between">
+
+                            <!-- Cancel -->
+                            <a asp-controller="Events"
+                               asp-action="Index"
+                               class="btn btn-outline-light">
+                                Cancel
+                            </a>
+
+                            <!-- Submit -->
+                            <button type="submit"
+                                    class="btn btn-warning">
+                                Update Event
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

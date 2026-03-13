@@ -1,0 +1,117 @@
+@model IEnumerable<CLDV_Poe_Booking_System.Models.MasterModels.Bookings>
+
+<!--
+    View: Bookings/Index
+    Purpose: Displays all bookings in a table format.
+    Allows the user to create, edit and delete booking records.
+-->
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+
+            <div class="card border-dark shadow">
+
+                <!-- Header -->
+                <div class="card-header bg-dark border-dark d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0 text-white">Bookings</h3>
+
+                    <a asp-controller="Bookings"
+                       asp-action="Create"
+                       class="btn btn-outline-light">
+                        Add Booking
+                    </a>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Table container -->
+                    <div class="table-responsive">
+
+                        <table class="table table-light border-dark align-middle rounded">
+
+                            <!-- Table header -->
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Event</th>
+                                    <th>Customer</th>
+                                    <th>No. Tickets</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+
+                            <!-- Table body -->
+                            <tbody>
+
+                            @foreach (var booking in Model)
+                            {
+                                <tr>
+
+                                    <td>@booking.BookingsId</td>
+
+                                    <td>
+                                        @booking.Event?.EventName
+                                    </td>
+
+                                    <td>
+                                        @booking.Customer?.CustomerName
+                                    </td>
+
+                                    <td>
+                                        @booking.NumberOfTickets
+                                    </td>
+
+                                    <td>
+                                        @booking.BookingDate?.ToString("dd-MM-yyyy")
+                                    </td>
+
+                                    <td>
+                                        @booking.Statuses?.Status
+                                    </td>
+
+                                    <!-- Update button -->
+                                    <td>
+                                        <a asp-controller="Bookings"
+                                           asp-action="Edit"
+                                           asp-route-id="@booking.BookingsId"
+                                           class="btn btn-warning btn-sm">
+                                            Update
+                                        </a>
+                                    </td>
+
+                                    <!-- Delete button -->
+                                    <td>
+                                        <form asp-controller="Bookings"
+                                              asp-action="Delete"
+                                              asp-route-id="@booking.BookingsId"
+                                              method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Are you sure you want to delete this booking?');">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
